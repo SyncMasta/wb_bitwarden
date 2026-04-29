@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_inherit_wb_bitwarden" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.wb.bitwarden</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Bitwarden" string="Bitwarden"
+                     name="wb_bitwarden"
+                     groups="wb_bitwarden.group_wb_bitwarden_admin">
+
+                    <block title="Bitwarden Verbindung" name="wb_bitwarden_connection">
+
+                        <setting id="wb_bitwarden_setup_action"
+                                 string="Setup-Wizard"
+                                 help="Bitwarden-Organisation in 5 Schritten mit Odoo verbinden.">
+                            <button name="action_wb_bitwarden_open_setup"
+                                    type="object"
+                                    string="Setup-Wizard starten"
+                                    class="btn btn-primary"/>
+                            <field name="wb_bitwarden_account_id" invisible="1"/>
+                            <field name="wb_bitwarden_has_account" invisible="1"/>
+                        </setting>
+
+                        <setting id="wb_bitwarden_status"
+                                 string="Aktueller Account"
+                                 invisible="not wb_bitwarden_has_account"
+                                 help="Verbundener Bitwarden-Account dieser Company.">
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label for="wb_bitwarden_state"
+                                           class="col-lg-4" string="Status"/>
+                                    <field name="wb_bitwarden_state" readonly="1"
+                                           class="col-lg-7"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="wb_bitwarden_server_kind"
+                                           class="col-lg-4" string="Server"/>
+                                    <field name="wb_bitwarden_server_kind"
+                                           readonly="1" class="col-lg-7"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="wb_bitwarden_organization_id"
+                                           class="col-lg-4" string="Org-ID"/>
+                                    <field name="wb_bitwarden_organization_id"
+                                           readonly="1" class="col-lg-7"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="wb_bitwarden_last_test_date"
+                                           class="col-lg-4" string="Letzter Test"/>
+                                    <field name="wb_bitwarden_last_test_date"
+                                           readonly="1" class="col-lg-7"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="wb_bitwarden_last_collection_count"
+                                           class="col-lg-4" string="Collections"/>
+                                    <field name="wb_bitwarden_last_collection_count"
+                                           readonly="1" class="col-lg-7"/>
+                                </div>
+                            </div>
+                            <div class="mt16">
+                                <button name="action_wb_bitwarden_test"
+                                        type="object" string="Test-Connection"
+                                        class="btn btn-primary"/>
+                                <button name="action_wb_bitwarden_open_log"
+                                        type="object" string="Event-Log"
+                                        class="btn btn-link"/>
+                            </div>
+                        </setting>
+
+                    </block>
+
+                    <block title="Bitwarden über WISSEN BERATUNG mieten"
+                           name="wb_bitwarden_rental">
+                        <setting id="wb_bitwarden_rental_offer"
+                                 string="Mietmodell anfragen"
+                                 help="Lizenz-Beschaffung, DSGVO-Hosting Frankfurt, deutscher Hotline-Support, jährlicher Audit-Walkthrough — ab 4,99 €/User/Monat.">
+                            <div class="text-muted">
+                                <p class="mb-2">
+                                    <strong>Sie haben noch keine Bitwarden-Organisation
+                                    oder möchten den Betrieb auslagern?</strong>
+                                </p>
+                                <p class="mb-2">
+                                    WISSEN BERATUNG übernimmt Lizenzbeschaffung,
+                                    DSGVO-konformes Hosting in Frankfurt, Hotline-Support
+                                    Mo–Fr und 1× jährlich einen Audit-Walkthrough
+                                    (60–90 min Remote, mit signiertem PDF für
+                                    DSGVO Art. 32 / ISO 27001 Compliance-Nachweise).
+                                </p>
+                            </div>
+                            <button name="action_wb_bitwarden_request_rental"
+                                    type="object" string="Anfrage stellen"
+                                    class="btn btn-primary"/>
+                        </setting>
+                    </block>
+
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

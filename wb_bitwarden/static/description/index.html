@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8"/>
+    <title>Bitwarden for Odoo (Free) — WISSEN BERATUNG</title>
+    <style>
+        :root {
+            --wb-navy: #1D3C6E;
+            --wb-blue: #1A8BC4;
+            --wb-cyan: #00C8E8;
+            --wb-bg: #F7F9FC;
+            --wb-text: #1F2937;
+            --wb-muted: #6B7280;
+            --wb-border: #E5E7EB;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--wb-text);
+            background: var(--wb-bg);
+            line-height: 1.55;
+            margin: 0;
+        }
+        .wb-container { max-width: 980px; margin: 0 auto; padding: 32px 24px; }
+
+        /* Hero */
+        .wb-hero {
+            background: linear-gradient(135deg, var(--wb-navy) 0%, var(--wb-blue) 100%);
+            color: white;
+            padding: 56px 32px;
+            border-radius: 12px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+        .wb-hero h1 {
+            font-size: 2.4rem;
+            margin: 0 0 12px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .wb-hero p.subtitle {
+            font-size: 1.15rem;
+            opacity: 0.92;
+            margin: 0 auto 24px;
+            max-width: 720px;
+        }
+        .wb-edition-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        /* Mietmodell-CTA — prominent direkt unter Hero */
+        .wb-rental-cta {
+            background: white;
+            border: 2px solid var(--wb-cyan);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 16px rgba(29,60,110,0.06);
+        }
+        .wb-rental-cta h2 {
+            color: var(--wb-navy);
+            font-size: 1.5rem;
+            margin: 0 0 12px;
+        }
+        .wb-rental-cta .price {
+            color: var(--wb-blue);
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+        .wb-rental-cta .price small {
+            font-size: 0.85rem;
+            color: var(--wb-muted);
+            font-weight: 400;
+        }
+        .wb-cta-button {
+            display: inline-block;
+            background: var(--wb-navy);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+        .wb-cta-button:hover { background: var(--wb-blue); color: white; }
+
+        /* 3-column "Warum mieten" */
+        .wb-why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 24px 0;
+        }
+        .wb-why-card {
+            background: white;
+            border: 1px solid var(--wb-border);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .wb-why-card .num {
+            color: var(--wb-blue);
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .wb-why-card h4 { margin: 0 0 8px; color: var(--wb-navy); font-size: 1rem; }
+        .wb-why-card p { margin: 0; font-size: 0.92rem; color: var(--wb-muted); }
+
+        /* Sections */
+        .wb-section { background: white; border: 1px solid var(--wb-border); border-radius: 12px; padding: 32px; margin-bottom: 24px; }
+        .wb-section h2 { color: var(--wb-navy); margin-top: 0; font-size: 1.5rem; }
+
+        /* Feature-Liste */
+        .wb-features { list-style: none; padding: 0; margin: 0; }
+        .wb-features li { padding: 8px 0 8px 28px; position: relative; }
+        .wb-features li::before {
+            content: "✓"; color: var(--wb-blue); font-weight: 700;
+            position: absolute; left: 0; font-size: 1.1rem;
+        }
+
+        /* Vergleichstabelle */
+        .wb-comparison { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        .wb-comparison th, .wb-comparison td {
+            padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--wb-border);
+            font-size: 0.92rem;
+        }
+        .wb-comparison th { background: var(--wb-bg); color: var(--wb-navy); font-weight: 600; }
+        .wb-comparison td.center { text-align: center; }
+        .wb-comparison .check { color: var(--wb-blue); font-weight: 700; }
+        .wb-comparison .miss { color: #CCC; }
+
+        /* Pro-Banner */
+        .wb-pro-banner {
+            background: linear-gradient(135deg, var(--wb-navy) 0%, #2D5396 100%);
+            color: white;
+            padding: 28px 32px;
+            border-radius: 12px;
+            margin: 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        .wb-pro-banner h3 { margin: 0 0 6px; font-size: 1.3rem; }
+        .wb-pro-banner p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+        .wb-pro-banner .price-tag {
+            background: white; color: var(--wb-navy);
+            padding: 12px 20px; border-radius: 8px;
+            font-weight: 700; white-space: nowrap;
+            text-align: center;
+        }
+        .wb-pro-banner .price-tag .big { font-size: 1.4rem; display: block; }
+        .wb-pro-banner .price-tag .small { font-size: 0.75rem; color: var(--wb-muted); }
+
+        /* Screenshots */
+        .wb-screens-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 16px;
+        }
+        .wb-screen {
+            background: var(--wb-bg);
+            border: 1px solid var(--wb-border);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .wb-screen img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-bottom: 1px solid var(--wb-border);
+            background: white;
+        }
+        .wb-screen .caption {
+            padding: 12px 14px;
+            font-size: 0.88rem;
+            color: var(--wb-muted);
+        }
+        .wb-screen .caption strong { color: var(--wb-navy); display: block; margin-bottom: 2px; }
+
+        /* Footer */
+        .wb-footer {
+            text-align: center;
+            color: var(--wb-muted);
+            font-size: 0.88rem;
+            padding: 24px 0 12px;
+            border-top: 1px solid var(--wb-border);
+            margin-top: 24px;
+        }
+        .wb-footer a { color: var(--wb-blue); text-decoration: none; }
+
+        @media (max-width: 720px) {
+            .wb-hero h1 { font-size: 1.8rem; }
+            .wb-why-grid { grid-template-columns: 1fr; }
+            .wb-pro-banner { flex-direction: column; text-align: center; }
+            .wb-screens-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="wb-container">
+
+    <!-- Hero -->
+    <div class="wb-hero">
+        <span class="wb-edition-badge">FREE EDITION</span>
+        <h1>Bitwarden für Odoo</h1>
+        <p class="subtitle">
+            Verbinden Sie Ihre Bitwarden-Organisation in 5 Schritten mit Odoo —
+            Cloud oder Vaultwarden self-hosted, mit Vault-Links direkt auf
+            Kontakten und vollständigem API-Diagnose-Log.
+        </p>
+    </div>
+
+    <!-- Mietmodell-CTA — direkt unter Hero, höchste Sichtbarkeit -->
+    <div class="wb-rental-cta">
+        <h2>Bitwarden noch nicht? Über WISSEN BERATUNG mieten.</h2>
+        <p>
+            Sie haben noch keine Bitwarden-Organisation oder möchten den Betrieb
+            auslagern? WISSEN BERATUNG bietet Bitwarden im monatlichen Mietmodell
+            an — inklusive Lizenzbeschaffung, DSGVO-Hosting in Frankfurt,
+            deutschem Hotline-Support und einmal jährlich Audit-Walkthrough für
+            Ihre Compliance-Nachweise.
+        </p>
+        <div class="price">ab 4,99 € <small>pro User / Monat</small></div>
+        <a href="mailto:vertrieb@wissen-beratung.de?subject=Bitwarden%20Mietmodell%20Anfrage"
+           class="wb-cta-button">Anfrage stellen</a>
+    </div>
+
+    <!-- 3 Gründe zu mieten -->
+    <div class="wb-why-grid">
+        <div class="wb-why-card">
+            <div class="num">①</div>
+            <h4>Lizenz-Beschaffung übernommen</h4>
+            <p>Wir kümmern uns um Bitwarden-Lizenzen, Plan-Wechsel und Abrechnung
+               — Sie zahlen monatlich an WISSEN BERATUNG.</p>
+        </div>
+        <div class="wb-why-card">
+            <div class="num">②</div>
+            <h4>Hotline-Support DE (Mo–Fr)</h4>
+            <p>Deutschsprachige Hotline für Setup, Troubleshooting und
+               Schulungsfragen — kein internationales Ticket-Hopping.</p>
+        </div>
+        <div class="wb-why-card">
+            <div class="num">③</div>
+            <h4>Audit-Walkthrough 1×/Jahr</h4>
+            <p>60–90 min Remote-Termin: User-Inventar, MFA, Off-Boarding,
+               Item-Hygiene. Output als signiertes PDF für DSGVO Art. 32 / ISO 27001.</p>
+        </div>
+    </div>
+
+    <!-- Was kann das Free-Modul? -->
+    <div class="wb-section">
+        <h2>Funktionen — Free Edition</h2>
+        <ul class="wb-features">
+            <li><strong>5-Schritt Setup-Wizard</strong> mit Test-Connection-Feedback</li>
+            <li><strong>Cloud + Self-Hosted:</strong> vault.bitwarden.eu / .com oder Vaultwarden ≥ 1.30</li>
+            <li><strong>Sichere Speicherung:</strong> client_secret Fernet-verschlüsselt in <code>ir.config_parameter</code></li>
+            <li><strong>Token-Auto-Refresh</strong> mit 60-Sekunden-Sicherheitsmarge</li>
+            <li><strong>Vault-Link-Feld</strong> auf <code>res.partner</code> + Direkt-Button "In Bitwarden öffnen"</li>
+            <li><strong>Read-Only Collection-Liste</strong> der Organisation</li>
+            <li><strong>Diagnose-Log</strong> aller API-Calls (Status, Endpoint, Response-Excerpt)</li>
+            <li><strong>Multi-Company-fähig</strong> (eine Organisation pro Company)</li>
+        </ul>
+    </div>
+
+    <!-- Pro-Banner -->
+    <div class="wb-pro-banner">
+        <div>
+            <h3>Mehr brauchen? Pro-Edition gibt's für 34,95 €/Monat.</h3>
+            <p>Auto-Provisioning, Off-Boarding-Cron, Bitwarden Send aus Odoo,
+               Compliance-PDF-Reports, Cross-Company-Sharing, Bitwarden Plan-Detection,
+               Secrets Manager Integration.</p>
+        </div>
+        <div class="price-tag">
+            <span class="big">34,95 €</span>
+            <span class="small">/Monat / Tenant</span>
+        </div>
+    </div>
+
+    <!-- Vergleichstabelle -->
+    <div class="wb-section">
+        <h2>Free vs. Pro — was ist drin?</h2>
+        <table class="wb-comparison">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th class="center">Free</th>
+                    <th class="center">Pro</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Bitwarden-Account-Konfiguration</td><td class="center"><span class="check">✓</span></td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>5-Schritt Setup-Wizard + Test-Connection</td><td class="center"><span class="check">✓</span></td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Cloud + Vaultwarden self-hosted</td><td class="center"><span class="check">✓</span></td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Vault-Link auf res.partner</td><td class="center"><span class="check">✓</span></td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>API-Diagnose-Log</td><td class="center"><span class="check">✓</span></td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Mitarbeiter-Auto-Provisioning (hr.employee → Bitwarden-Member)</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Off-Boarding-Cron (employee.active=False → Member entfernen)</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Gruppen-Mapping (Odoo-Group → Bitwarden-Collection)</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Vollständiger Item-Browser pro Partner</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Bitwarden Send aus Odoo (Partner / SO / Helpdesk)</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Send-Audit (wer / wann / Status)</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Helpdesk-Ticket „Passwort-Reset" → Send vorausgefüllt</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>CRM-Lead → „Demo-Zugang senden"</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Bitwarden Events-Stream (Login / Item-Access in Odoo Chatter)</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Compliance-PDF (DSGVO Art. 32 / ISO 27001)</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Bitwarden-Plan-Detection (täglich) + dynamische Feature-Gates</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Secrets-Manager Resolver (<code>secret://</code>-Pattern für ir.config_parameter)</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Cross-Company-Share-Rules</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Verschlüsseltes Vault-Backup-Wizard</td><td class="center miss">—</td><td class="center"><span class="check">✓</span></td></tr>
+                <tr><td>Hotline-Support inklusive (über Mietmodell)</td><td class="center miss">optional</td><td class="center"><span class="check">✓</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Voraussetzungen -->
+    <div class="wb-section">
+        <h2>Voraussetzungen</h2>
+        <ul class="wb-features">
+            <li>Odoo 19 (Community oder Enterprise)</li>
+            <li>Bitwarden-Organisation: Cloud (vault.bitwarden.eu / .com) oder Vaultwarden ≥ 1.30</li>
+            <li>Bitwarden Organization API-Key (Settings → Organization → Settings → API Key)</li>
+            <li>Python-Pakete: <code>cryptography</code>, <code>requests</code></li>
+        </ul>
+    </div>
+
+    <!-- Footer -->
+    <div class="wb-footer">
+        <p>
+            <strong>WISSEN BERATUNG</strong> · Tobias Wissen<br/>
+            <a href="https://www.wissen-beratung.de">wissen-beratung.de</a> ·
+            <a href="mailto:support@wissen-beratung.de">support@wissen-beratung.de</a>
+        </p>
+        <p style="margin-top: 8px; font-size: 0.78rem;">
+            Bitwarden® ist ein eingetragenes Warenzeichen von Bitwarden Inc.
+            Vaultwarden ist ein unabhängiger Server-Re-Implementation-Fork.
+            Dieses Modul steht in keiner offiziellen Geschäftsbeziehung zu
+            Bitwarden Inc.
+        </p>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="wb_bitwarden_event_log_view_list" model="ir.ui.view">
+        <field name="name">wb.bitwarden.event.log.list</field>
+        <field name="model">wb.bitwarden.event.log</field>
+        <field name="arch" type="xml">
+            <list string="Bitwarden Event Log" create="false" edit="false"
+                  decoration-success="success" decoration-danger="not success">
+                <field name="create_date"/>
+                <field name="account_id"/>
+                <field name="event_type"/>
+                <field name="http_method"/>
+                <field name="endpoint"/>
+                <field name="status_code"/>
+                <field name="duration_ms" string="ms"/>
+                <field name="success" widget="boolean_toggle"/>
+                <field name="user_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="wb_bitwarden_event_log_view_form" model="ir.ui.view">
+        <field name="name">wb.bitwarden.event.log.form</field>
+        <field name="model">wb.bitwarden.event.log</field>
+        <field name="arch" type="xml">
+            <form string="Bitwarden Event Log" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date" readonly="1"/>
+                            <field name="account_id" readonly="1"/>
+                            <field name="event_type" readonly="1"/>
+                            <field name="user_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="http_method" readonly="1"/>
+                            <field name="endpoint" readonly="1"/>
+                            <field name="status_code" readonly="1"/>
+                            <field name="duration_ms" readonly="1"/>
+                            <field name="success" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Fehler" invisible="not error_message">
+                        <field name="error_message" readonly="1" nolabel="1"/>
+                    </group>
+                    <group string="Response Excerpt">
+                        <field name="response_excerpt" readonly="1" nolabel="1"
+                               widget="text"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="wb_bitwarden_event_log_view_search" model="ir.ui.view">
+        <field name="name">wb.bitwarden.event.log.search</field>
+        <field name="model">wb.bitwarden.event.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="endpoint"/>
+                <field name="account_id"/>
+                <filter name="filter_success" string="Erfolgreich"
+                        domain="[('success', '=', True)]"/>
+                <filter name="filter_failed" string="Fehlgeschlagen"
+                        domain="[('success', '=', False)]"/>
+                <filter name="filter_today" string="Heute"
+                        domain="[('create_date', '&gt;=', (datetime.datetime.now().replace(hour=0, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <group>
+                    <filter name="group_account" string="Account"
+                            context="{'group_by': 'account_id'}"/>
+                    <filter name="group_type" string="Type"
+                            context="{'group_by': 'event_type'}"/>
+                    <filter name="group_success" string="Erfolg"
+                            context="{'group_by': 'success'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="wb_bitwarden_event_log_action" model="ir.actions.act_window">
+        <field name="name">Event Log</field>
+        <field name="res_model">wb.bitwarden.event.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="wb_bitwarden_event_log_view_search"/>
+    </record>
+
+</odoo>

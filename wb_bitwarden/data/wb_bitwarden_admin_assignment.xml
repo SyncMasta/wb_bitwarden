@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        noupdate=0 — bei Install UND bei jedem 'odoo-bin -u wb_bitwarden'
+        wird sichergestellt, dass der Standard-Admin (base.user_admin)
+        Mitglied der Bitwarden-Admin-Gruppe ist.
+
+        Sonst wäre das Bitwarden-Menü nach Install unsichtbar bis der
+        Admin sich manuell die Gruppe gibt — verwirrend für Erstinstaller.
+
+        (4, id) = link, kein replace. Andere Gruppen-Mitglieder bleiben.
+    -->
+    <data noupdate="0">
+
+        <record id="group_wb_bitwarden_admin" model="res.groups">
+            <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+        </record>
+
+    </data>
+</odoo>

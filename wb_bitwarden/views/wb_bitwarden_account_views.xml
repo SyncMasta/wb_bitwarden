@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="wb_bitwarden_account_view_list" model="ir.ui.view">
+        <field name="name">wb.bitwarden.account.list</field>
+        <field name="model">wb.bitwarden.account</field>
+        <field name="arch" type="xml">
+            <list string="Bitwarden Accounts" decoration-success="state == 'connected'"
+                  decoration-danger="state == 'error'" decoration-muted="state == 'draft'">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="server_kind"/>
+                <field name="organization_id"/>
+                <field name="state"/>
+                <field name="last_test_date"/>
+                <field name="last_collection_count" string="Collections"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="wb_bitwarden_account_view_form" model="ir.ui.view">
+        <field name="name">wb.bitwarden.account.form</field>
+        <field name="model">wb.bitwarden.account</field>
+        <field name="arch" type="xml">
+            <form string="Bitwarden Account">
+                <header>
+                    <button name="action_test_connection" type="object"
+                            string="Verbindung testen" class="btn-primary"
+                            groups="wb_bitwarden.group_wb_bitwarden_admin"/>
+                    <button name="action_open_setup_wizard" type="object"
+                            string="Setup-Wizard" class="btn-secondary"
+                            groups="wb_bitwarden.group_wb_bitwarden_admin"/>
+                    <button name="action_open_web_vault" type="object"
+                            string="Web-Vault öffnen" class="btn-secondary"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,connected"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_event_log" type="object"
+                                class="oe_stat_button" icon="fa-list-alt">
+                            <field name="event_log_count" widget="statinfo" string="Log-Einträge"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Inactive"
+                            bg_color="bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="z. B. Bitwarden Hauptorga"/></h1>
+                    </div>
+                    <group>
+                        <group string="Server">
+                            <field name="server_kind"/>
+                            <field name="server_url"
+                                   invisible="server_kind != 'selfhosted'"
+                                   required="server_kind == 'selfhosted'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Organisation">
+                            <field name="organization_id"/>
+                            <field name="has_credentials" readonly="1"/>
+                            <field name="last_test_date" readonly="1"/>
+                            <field name="last_collection_count" readonly="1"/>
+                            <field name="last_error" readonly="1"
+                                   invisible="not last_error"/>
+                        </group>
+                    </group>
+                    <group string="API-Zugangsdaten"
+                           groups="wb_bitwarden.group_wb_bitwarden_admin">
+                        <field name="client_id_display" string="Client ID"/>
+                        <field name="client_secret_display" string="Client Secret"
+                               password="True"
+                               placeholder="(leer lassen wenn unverändert — Maske ●●● bedeutet: gesetzt)"/>
+                        <div colspan="2" class="text-muted small">
+                            Client Secret wird Fernet-verschlüsselt in
+                            <code>ir.config_parameter</code> abgelegt. Ein
+                            angezeigter Maskenwert (●●●) bedeutet: ein Wert ist
+                            gespeichert. Leer lassen, um den vorhandenen Wert
+                            beizubehalten.
+                        </div>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="wb_bitwarden_account_view_search" model="ir.ui.view">
+        <field name="name">wb.bitwarden.account.search</field>
+        <field name="model">wb.bitwarden.account</field>
+        <field name="arch" type="xml">
+            <search string="Bitwarden-Accounts">
+                <field name="name"/>
+                <field name="organization_id"/>
+                <filter name="connected" string="Verbunden"
+                        domain="[('state', '=', 'connected')]"/>
+                <filter name="error" string="Fehler"
+                        domain="[('state', '=', 'error')]"/>
+                <separator/>
+                <filter name="inactive" string="Archiviert"
+                        domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_company" string="Company"
+                            context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                    <filter name="group_server" string="Server"
+                            context="{'group_by': 'server_kind'}"/>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="wb_bitwarden_account_action" model="ir.actions.act_window">
+        <field name="name">Bitwarden Accounts</field>
+        <field name="res_model">wb.bitwarden.account</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="wb_bitwarden_account_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Noch kein Bitwarden-Account konfiguriert.
+            </p>
+            <p>
+                Starten Sie den Setup-Wizard, um Ihre Bitwarden-Organisation
+                mit Odoo zu verbinden.
+            </p>
+        </field>
+    </record>
+
+</odoo>

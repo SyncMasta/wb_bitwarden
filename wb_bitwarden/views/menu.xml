@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_wb_bitwarden_root"
+              name="Bitwarden"
+              sequence="92"
+              web_icon="wb_bitwarden,static/description/icon.png"
+              groups="wb_bitwarden.group_wb_bitwarden_user"/>
+
+    <menuitem id="menu_wb_bitwarden_accounts"
+              name="Accounts"
+              parent="menu_wb_bitwarden_root"
+              sequence="10"
+              action="wb_bitwarden_account_action"
+              groups="wb_bitwarden.group_wb_bitwarden_admin"/>
+
+    <menuitem id="menu_wb_bitwarden_setup"
+              name="Setup-Wizard"
+              parent="menu_wb_bitwarden_root"
+              sequence="30"
+              action="wb_bitwarden_setup_wizard_action"
+              groups="wb_bitwarden.group_wb_bitwarden_admin"/>
+
+    <menuitem id="menu_wb_bitwarden_event_log"
+              name="Event Log"
+              parent="menu_wb_bitwarden_root"
+              sequence="90"
+              action="wb_bitwarden_event_log_action"
+              groups="wb_bitwarden.group_wb_bitwarden_admin"/>
+
+</odoo>

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_wb_bitwarden_account_user,wb.bitwarden.account user read,model_wb_bitwarden_account,group_wb_bitwarden_user,1,0,0,0
+access_wb_bitwarden_account_admin,wb.bitwarden.account admin full,model_wb_bitwarden_account,group_wb_bitwarden_admin,1,1,1,1
+access_wb_bitwarden_event_log_user,wb.bitwarden.event.log user read,model_wb_bitwarden_event_log,group_wb_bitwarden_user,1,0,0,0
+access_wb_bitwarden_event_log_admin,wb.bitwarden.event.log admin full,model_wb_bitwarden_event_log,group_wb_bitwarden_admin,1,1,1,1
+access_wb_bitwarden_setup_wizard_admin,wb.bitwarden.setup.wizard admin,model_wb_bitwarden_setup_wizard,group_wb_bitwarden_admin,1,1,1,1

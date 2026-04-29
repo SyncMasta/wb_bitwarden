@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="wb_bitwarden_setup_wizard_form" model="ir.ui.view">
+        <field name="name">wb.bitwarden.setup.wizard.form</field>
+        <field name="model">wb.bitwarden.setup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bitwarden Setup">
+                <header>
+                    <field name="step" widget="statusbar" readonly="1"
+                           statusbar_visible="welcome,server,credentials,test,done"/>
+                </header>
+                <sheet>
+
+                    <!-- Step 1: Welcome -->
+                    <div invisible="step != 'welcome'">
+                        <h2>Willkommen — Bitwarden mit Odoo verbinden</h2>
+                        <p>
+                            Dieser Assistent verbindet Ihre Bitwarden-Organisation
+                            mit Odoo. Sie benötigen dafür:
+                        </p>
+                        <ul>
+                            <li>Eine Bitwarden-Organisation (Cloud oder Vaultwarden self-hosted)</li>
+                            <li>Die <strong>Organization ID</strong>, sichtbar in Settings → Organization → URL</li>
+                            <li>Einen <strong>Organization API-Key</strong> (Settings → Organization → Settings → API Key)</li>
+                        </ul>
+                        <div class="alert alert-info mt-3" role="alert">
+                            <h4 class="alert-heading mb-2">
+                                Bitwarden über WISSEN BERATUNG mieten — ab 4,99 €/User/Monat
+                            </h4>
+                            <p class="mb-2">
+                                Sie haben noch keine Bitwarden-Organisation? WISSEN BERATUNG
+                                bietet Bitwarden im Mietmodell an — DSGVO-Hosting Frankfurt,
+                                deutscher Hotline-Support, einmal jährlich Audit-Walkthrough
+                                inklusive.
+                            </p>
+                            <p class="mb-0">
+                                <a href="mailto:vertrieb@wissen-beratung.de?subject=Bitwarden%20Mietmodell%20Anfrage"
+                                   class="btn btn-primary btn-sm">
+                                    Anfrage stellen
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Server -->
+                    <div invisible="step != 'server'">
+                        <h2>Welche Bitwarden-Instanz?</h2>
+                        <group>
+                            <field name="server_kind" widget="radio"/>
+                            <field name="server_url"
+                                   invisible="server_kind != 'selfhosted'"
+                                   required="server_kind == 'selfhosted'"
+                                   placeholder="https://vault.firma.de"/>
+                        </group>
+                        <p class="text-muted">
+                            Bei Self-Hosted bitte die Basis-URL Ihrer Vaultwarden-
+                            Instanz angeben — ohne <code>/api</code> oder <code>/identity</code>.
+                            Die Pfade ergänzt das Modul automatisch.
+                        </p>
+                    </div>
+
+                    <!-- Step 3: Credentials -->
+                    <div invisible="step != 'credentials'">
+                        <h2>API-Zugangsdaten</h2>
+                        <p>
+                            Ein <strong>Organization API-Key</strong> wird benötigt
+                            (nicht der persönliche Account-Key). In Bitwarden zu finden unter
+                            <em>Settings → Organization → Settings → API Key</em>.
+                        </p>
+                        <group>
+                            <field name="name" placeholder="z. B. Bitwarden Hauptorga"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="organization_id" placeholder="UUID, z. B. 4f9a0e3c-..."/>
+                            <field name="client_id" placeholder="organization.4f9a0e3c-..."/>
+                            <field name="client_secret" password="True"
+                                   placeholder="(leer lassen wenn unverändert)"/>
+                        </group>
+                        <p class="text-muted small">
+                            Das <code>client_secret</code> wird Fernet-verschlüsselt
+                            in <code>ir.config_parameter</code> gespeichert. Nur der
+                            Bitwarden-Administrator dieser Odoo-Instanz kann darauf zugreifen.
+                        </p>
+                    </div>
+
+                    <!-- Step 4: Test -->
+                    <div invisible="step != 'test'">
+                        <h2>Verbindung prüfen</h2>
+                        <p>
+                            Klicken Sie auf <strong>Verbindung testen</strong>, um
+                            einen Auth-Token zu holen und die Collection-Liste der
+                            Organisation zu lesen.
+                        </p>
+                        <group invisible="not test_result_message">
+                            <field name="test_result_message" readonly="1" nolabel="1"/>
+                            <field name="test_collection_count" readonly="1"
+                                   invisible="test_collection_count == 0"/>
+                        </group>
+                    </div>
+
+                    <!-- Step 5: Done -->
+                    <div invisible="step != 'done'">
+                        <h2>Fertig — Verbindung steht</h2>
+                        <div class="alert alert-success" role="alert">
+                            <p class="mb-2"><strong>Bitwarden-Account aktiv.</strong></p>
+                            <p class="mb-0">
+                                <field name="test_result_message" readonly="1" nolabel="1"
+                                       class="oe_inline"/>
+                            </p>
+                        </div>
+                        <h3>Nächste Schritte</h3>
+                        <ul>
+                            <li>Auf Kontakten (<em>Kontakte → Form</em>) das Feld
+                                <strong>Bitwarden Vault-Link</strong> ausfüllen, um
+                                Vault-Items direkt zu verlinken</li>
+                            <li>Im Menü <strong>Bitwarden → Event Log</strong> die
+                                API-Calls einsehen</li>
+                            <li>Für automatisches Provisioning, Bitwarden Send aus
+                                Odoo, Compliance-Reports etc.: <strong>Pro-Modul
+                                <code>wb_bitwarden_pro</code></strong> installieren
+                                (34,95 €/Monat pro Tenant)</li>
+                        </ul>
+                    </div>
+
+                </sheet>
+                <footer>
+                    <button name="action_back" type="object"
+                            string="Zurück" class="btn-secondary"
+                            invisible="step in ('welcome', 'done')"/>
+                    <button name="action_next" type="object"
+                            string="Weiter" class="btn-primary"
+                            invisible="step in ('test', 'done')"/>
+                    <button name="action_run_test" type="object"
+                            string="Verbindung testen" class="btn-primary"
+                            invisible="step != 'test'"/>
+                    <button name="action_open_account" type="object"
+                            string="Zum Account" class="btn-primary"
+                            invisible="step != 'done'"/>
+                    <button name="action_close" type="object"
+                            string="Schließen" class="btn-link"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="wb_bitwarden_setup_wizard_action" model="ir.actions.act_window">
+        <field name="name">Bitwarden Setup-Wizard</field>
+        <field name="res_model">wb.bitwarden.setup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

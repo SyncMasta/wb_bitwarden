@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_partner_view_form_inherit_wb_bitwarden" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.wb_bitwarden</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Bitwarden" name="wb_bitwarden_page"
+                      groups="wb_bitwarden.group_wb_bitwarden_user">
+                    <group>
+                        <group>
+                            <field name="wb_bitwarden_url" widget="url"
+                                   placeholder="https://vault.bitwarden.eu/#/vault?itemId=..."/>
+                            <field name="wb_bitwarden_collection_hint"
+                                   placeholder="z. B. Kunde-XYZ"/>
+                        </group>
+                        <group>
+                            <button name="action_open_in_bitwarden" type="object"
+                                    string="In Bitwarden öffnen"
+                                    class="btn-primary" icon="fa-external-link"/>
+                        </group>
+                    </group>
+                    <p class="text-muted small">
+                        Hinweis: Vault-Items selbst werden nicht in Odoo
+                        gespeichert. Dieses Feld ist ein direkter Link auf
+                        ein Item oder eine Collection in Ihrer Bitwarden-
+                        Organisation. Wenn leer, öffnet der Button die
+                        Bitwarden-Suche mit dem Partner-Namen.
+                    </p>
+                    <p class="text-muted small">
+                        <strong>Pro-Modul</strong> erweitert diesen Tab um
+                        einen vollständigen Item-Browser, automatische
+                        Bitwarden-Send-Erstellung und Collection-Auto-Mapping.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

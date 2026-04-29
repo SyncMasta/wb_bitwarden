@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!--
+            Hinweis: Der Fernet-Key wird NICHT vorbefüllt, sondern beim
+            ersten Zugriff (siehe wb.bitwarden.account._get_fernet)
+            automatisch erzeugt. Der hier gesetzte leere Eintrag dient
+            nur dazu, dass der Param sichtbar ist und bei Bedarf manuell
+            rotiert werden kann.
+        -->
+        <record id="param_fernet_key_placeholder" model="ir.config_parameter">
+            <field name="key">wb_bitwarden.fernet_key</field>
+            <field name="value"></field>
+        </record>
+
+    </data>
+</odoo>
